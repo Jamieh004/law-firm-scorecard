@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law Firm AI Readiness Scorecard | TableAssist</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --red:     #E8402A;
+    --navy:    #13153A;
+    --cobalt:  #2B5FC7;
+    --cobalt-light: #3D6FD9;
+    --sage:    #C8D8B8;
+    --offwhite:#F5F5F2;
+    --white:   #FFFFFF;
+    --navy-60: rgba(19,21,58,0.6);
+    --navy-10: rgba(19,21,58,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--offwhite);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--navy);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-rewind {
+    font-size: 22px;
+    color: var(--red);
+  }
+  .logo-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .logo-text span { color: var(--red); }
+  .header-tag {
+    margin-left: auto;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--cobalt);
+    color: var(--white);
+    padding: 56px 32px 52px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: #8DB8FF;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.82);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--navy-10);
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-60);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 5px;
+    background: var(--navy-10);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cobalt), var(--red));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── Main layout ── */
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .card.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-step {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    margin-bottom: 8px;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .card .sub {
+    font-size: 14px;
+    color: var(--navy-60);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+
+  /* ── Inputs ── */
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    border: 1.5px solid #D8D8E8;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--navy);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+    margin-bottom: 18px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px rgba(43,95,199,0.12);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* ── Option tiles ── */
+  .options {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .options.cols-2 { grid-template-columns: 1fr 1fr; }
+  .option {
+    border: 1.5px solid #D8D8E8;
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .option:hover { border-color: var(--cobalt); background: rgba(43,95,199,0.04); }
+  .option.selected {
+    border-color: var(--cobalt);
+    background: rgba(43,95,199,0.07);
+  }
+  .option.selected .opt-dot {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+  }
+  .opt-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #D8D8E8;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+  }
+  .opt-label { font-weight: 600; color: var(--navy); }
+  .opt-sub { font-size: 12px; color: var(--navy-60); margin-top: 2px; }
+
+  /* ── Buttons ── */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+  .btn-back {
+    padding: 11px 22px;
+    border: 1.5px solid #D8D8E8;
+    border-radius: 8px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--navy-60);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-back:hover { border-color: var(--navy); color: var(--navy); }
+  .btn-next {
+    padding: 11px 28px;
+    border: none;
+    border-radius: 8px;
+    background: var(--cobalt);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-next:hover { background: var(--cobalt-light); }
+  .btn-submit {
+    padding: 14px 36px;
+    border: none;
+    border-radius: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+    width: 100%;
+    margin-top: 8px;
+  }
+  .btn-submit:hover { background: #c73420; }
+
+  /* ── Score result ── */
+  #result { display: none; }
+  .score-ring-wrap {
+    text-align: center;
+    margin: 8px 0 28px;
+  }
+  .score-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring circle {
+    fill: none;
+    stroke-width: 10;
+  }
+  .score-ring .track { stroke: var(--navy-10); }
+  .score-ring .fill  { stroke: var(--cobalt); stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+  .score-number {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .score-label { font-size: 13px; color: var(--navy-60); margin-top: 4px; }
+
+  .result-band {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .result-band.high   { background: rgba(43,95,199,0.08); border-left: 4px solid var(--cobalt); }
+  .result-band.mid    { background: rgba(200,216,184,0.4); border-left: 4px solid #5a8c3a; }
+  .result-band.low    { background: rgba(232,64,42,0.07);  border-left: 4px solid var(--red); }
+  .result-band h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .result-band p  { font-size: 14px; line-height: 1.6; color: var(--navy); }
+
+  .breakdown {
+    margin-bottom: 24px;
+  }
+  .breakdown h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--navy-60);
+    margin-bottom: 14px;
+  }
+  .breakdown-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .breakdown-name { font-size: 13px; font-weight: 600; width: 160px; flex-shrink: 0; }
+  .breakdown-track {
+    flex: 1;
+    height: 6px;
+    background: var(--navy-10);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .breakdown-fill {
+    height: 100%;
+    background: var(--cobalt);
+    border-radius: 99px;
+    transition: width 1s ease;
+  }
+  .breakdown-score { font-size: 13px; font-weight: 700; color: var(--navy); width: 36px; text-align: right; }
+
+  .cta-block {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    color: var(--white);
+  }
+  .cta-block h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .cta-block p  { font-size: 14px; color: rgba(255,255,255,0.7); margin-bottom: 20px; line-height: 1.5; }
+  .btn-cta {
+    display: inline-block;
+    padding: 13px 32px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-cta:hover { background: #c73420; }
+
+  .sending-msg {
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+    color: var(--navy-60);
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--navy-60);
+  }
+  footer a { color: var(--cobalt); text-decoration: none; }
+
+  @media (max-width: 520px) {
+    .options.cols-2 { grid-template-columns: 1fr; }
+    header { padding: 14px 20px; }
+    main { padding: 32px 16px 60px; }
+    .card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="logo-rewind">◀◀</span>
+  <span class="logo-text">Table<span>Assist</span></span>
+  <span class="header-tag">Law Firm Tool</span>
+</header>
+
+<div class="hero">
+  <p class="hero-eyebrow">2-minute assessment</p>
+  <h1>Is your firm losing clients<br>to <em>unanswered enquiries?</em></h1>
+  <p>Answer 6 quick questions and get your AI Readiness Score — plus a personalised action plan for your practice.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span id="progress-label">Step 1 of 6</span>
+    <span id="progress-pct">0%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<main>
+
+  <!-- Step 1: Contact -->
+  <div class="card active" id="step-1">
+    <p class="card-step">Step 1 of 6</p>
+    <h2>Let's start with your practice</h2>
+    <p class="sub">We'll send your personalised score report to this email.</p>
+    <label for="name">Your name</label>
+    <input type="text" id="name" placeholder="e.g. Sarah Mitchell">
+    <label for="firm">Firm name</label>
+    <input type="text" id="firm" placeholder="e.g. Mitchell & Co Solicitors">
+    <label for="email">Work email</label>
+    <input type="email" id="email" placeholder="sarah@mitchellandco.co.uk">
+    <label for="phone">Phone (optional)</label>
+    <input type="tel" id="phone" placeholder="+44 ...">
+    <div class="btn-row">
+      <button class="btn-next" onclick="nextStep(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Practice area -->
+  <div class="card" id="step-2">
+    <p class="card-step">Step 2 of 6</p>
+    <h2>What's your primary practice area?</h2>
+    <p class="sub">This shapes how we tailor your recommendations.</p>
+    <div class="options" id="q2">
+      <div class="option" onclick="selectOption('q2', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Personal Injury</div></div></div>
+      <div class="option" onclick="selectOption('q2', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Family Law</div></div></div>
+      <div class="option" onclick="selectOption('q2', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Conveyancing</div></div></div>
+      <div class="option" onclick="selectOption('q2', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Commercial / Corporate</div></div></div>
+      <div class="option" onclick="selectOption('q2', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Criminal Law</div></div></div>
+      <div class="option" onclick="selectOption('q2', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Mixed / General Practice</div></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prevStep(2)">← Back</button>
+      <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Enquiry volume -->
+  <div class="card" id="step-3">
+    <p class="card-step">Step 3 of 6</p>
+    <h2>How many new client enquiries do you receive each week?</h2>
+    <p class="sub">Approximate is fine — we're looking for the scale of the problem.</p>
+    <div class="options" id="q3">
+      <div class="option" onclick="selectOption('q3', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Fewer than 5</div><div class="opt-sub">Very manageable volume</div></div></div>
+      <div class="option" onclick="selectOption('q3', this, 2)"><div class="opt-dot"></div><div><div class="opt-label">5 – 15</div><div class="opt-sub">Some slipping through</div></div></div>
+      <div class="option" onclick="selectOption('q3', this, 3)"><div class="opt-dot"></div><div><div class="opt-label">15 – 30</div><div class="opt-sub">Hard to keep on top of</div></div></div>
+      <div class="option" onclick="selectOption('q3', this, 4)"><div class="opt-dot"></div><div><div class="opt-label">30+</div><div class="opt-sub">Significant capacity problem</div></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prevStep(3)">← Back</button>
+      <button class="btn-next" onclick="nextStep(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Response time -->
+  <div class="card" id="step-4">
+    <p class="card-step">Step 4 of 6</p>
+    <h2>How quickly does your firm typically respond to new enquiries?</h2>
+    <p class="sub">Prospects comparing firms make their decision fast. Speed wins.</p>
+    <div class="options" id="q4">
+      <div class="option" onclick="selectOption('q4', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Within the hour</div><div class="opt-sub">Strong — you're competitive</div></div></div>
+      <div class="option" onclick="selectOption('q4', this, 2)"><div class="opt-dot"></div><div><div class="opt-label">Same day</div><div class="opt-sub">Decent, room to improve</div></div></div>
+      <div class="option" onclick="selectOption('q4', this, 3)"><div class="opt-dot"></div><div><div class="opt-label">Next day or later</div><div class="opt-sub">You're losing leads to faster firms</div></div></div>
+      <div class="option" onclick="selectOption('q4', this, 4)"><div class="opt-dot"></div><div><div class="opt-label">No consistent process</div><div class="opt-sub">High risk of revenue loss</div></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prevStep(4)">← Back</button>
+      <button class="btn-next" onclick="nextStep(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 5: After hours -->
+  <div class="card" id="step-5">
+    <p class="card-step">Step 5 of 6</p>
+    <h2>What happens to enquiries that come in outside office hours?</h2>
+    <p class="sub">Over 40% of legal enquiries arrive evenings and weekends.</p>
+    <div class="options" id="q5">
+      <div class="option" onclick="selectOption('q5', this, 4)"><div class="opt-dot"></div><div><div class="opt-label">We have 24/7 coverage</div><div class="opt-sub">Already well covered</div></div></div>
+      <div class="option" onclick="selectOption('q5', this, 3)"><div class="opt-dot"></div><div><div class="opt-label">Auto-reply or contact form</div><div class="opt-sub">Acknowledged, not answered</div></div></div>
+      <div class="option" onclick="selectOption('q5', this, 2)"><div class="opt-dot"></div><div><div class="opt-label">They wait until morning</div><div class="opt-sub">Risk: they've called a competitor</div></div></div>
+      <div class="option" onclick="selectOption('q5', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">We honestly don't know</div><div class="opt-sub">Significant untracked leakage</div></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prevStep(5)">← Back</button>
+      <button class="btn-next" onclick="nextStep(5)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 6: Current tools -->
+  <div class="card" id="step-6">
+    <p class="card-step">Step 6 of 6</p>
+    <h2>What does your current client intake process look like?</h2>
+    <p class="sub">Select all that apply — we'll factor this into your recommendations.</p>
+    <div class="options" id="q6">
+      <div class="option" onclick="toggleOption('q6', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Phone / receptionist</div></div></div>
+      <div class="option" onclick="toggleOption('q6', this, 1)"><div class="opt-dot"></div><div><div class="opt-label">Website contact form</div></div></div>
+      <div class="option" onclick="toggleOption('q6', this, 2)"><div class="opt-dot"></div><div><div class="opt-label">Live chat</div></div></div>
+      <div class="option" onclick="toggleOption('q6', this, 2)"><div class="opt-dot"></div><div><div class="opt-label">Practice management software</div></div></div>
+      <div class="option" onclick="toggleOption('q6', this, 3)"><div class="opt-dot"></div><div><div class="opt-label">CRM system</div></div></div>
+      <div class="option" onclick="toggleOption('q6', this, 0)"><div class="opt-dot"></div><div><div class="opt-label">Nothing structured</div></div></div>
+    </div>
+    <label for="pain" style="margin-top:4px">In your own words — what's the biggest intake challenge right now? (optional)</label>
+    <textarea id="pain" placeholder="e.g. We miss calls when all fee earners are in client meetings..."></textarea>
+    <div class="btn-row">
+      <button class="btn-back" onclick="prevStep(6)">← Back</button>
+      <button class="btn-submit" onclick="submitForm()">Get My Score Report →</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="result">
+    <div class="card active" id="result-card">
+      <div class="score-ring-wrap">
+        <div class="score-ring">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="track" cx="60" cy="60" r="50"/>
+            <circle class="fill" id="score-arc" cx="60" cy="60" r="50"
+              stroke-dasharray="314"
+              stroke-dashoffset="314"/>
+          </svg>
+        </div>
+        <div class="score-number" id="score-display">—</div>
+        <div class="score-label">AI Readiness Score</div>
+      </div>
+
+      <div id="result-band-wrap"></div>
+
+      <div class="breakdown">
+        <h4>Score breakdown</h4>
+        <div id="breakdown-rows"></div>
+      </div>
+
+      <div class="cta-block">
+        <h3>Ready to close the gap?</h3>
+        <p>We'll send your full report to your email. A TableAssist advisor will also reach out within 24 hours to walk you through the recommendations.</p>
+        <a href="https://www.tableassist.co.uk" class="btn-cta">Book a Free Demo</a>
+      </div>
+
+      <p class="sending-msg" id="send-status"></p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2025 <a href="https://www.tableassist.co.uk">TableAssist</a> — AI Agents for Client-Facing Businesses
+</footer>
+
+<script>
+  const TOTAL_STEPS = 6;
+  let currentStep = 1;
+  const scores = { q3: 0, q4: 0, q5: 0, q6: 0 };
+
+  function setProgress(step) {
+    const pct = Math.round(((step - 1) / TOTAL_STEPS) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-label').textContent = `Step ${step} of ${TOTAL_STEPS}`;
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    const el = document.getElementById('step-' + n);
+    if (el) { el.classList.add('active'); }
+    setProgress(n);
+    currentStep = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selectOption(groupId, el, score) {
+    document.querySelectorAll(`#${groupId} .option`).forEach(o => {
+      o.classList.remove('selected');
+      o.querySelector('.opt-dot').style.background = '';
+    });
+    el.classList.add('selected');
+    scores[groupId] = score;
+  }
+
+  function toggleOption(groupId, el, score) {
+    el.classList.toggle('selected');
+    // Sum selected scores
+    let total = 0;
+    document.querySelectorAll(`#${groupId} .option.selected`).forEach(o => {
+      const allOpts = Array.from(document.querySelectorAll(`#${groupId} .option`));
+      const idx = allOpts.indexOf(o);
+      const vals = [1, 1, 2, 2, 3, 0];
+      total += vals[idx] || 0;
+    });
+    scores[groupId] = Math.min(total, 4);
+  }
+
+  function nextStep(step) {
+    if (step === 1) {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const firm = document.getElementById('firm').value.trim();
+      if (!name || !email || !firm) {
+        alert('Please fill in your name, firm name, and email to continue.');
+        return;
+      }
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+    }
+    if (step >= 2 && step <= 5) {
+      const qId = 'q' + step;
+      const sel = document.querySelector(`#${qId} .option.selected`);
+      if (!sel) { alert('Please select an option to continue.'); return; }
+    }
+    showStep(step + 1);
+  }
+
+  function prevStep(step) { showStep(step - 1); }
+
+  function submitForm() {
+    const sel6 = document.querySelectorAll('#q6 .option.selected');
+    if (sel6.length === 0) { alert('Please select at least one option.'); return; }
+    buildResult();
+  }
+
+  function buildResult() {
+    // Score out of 100
+    const raw = scores.q3 + scores.q4 + scores.q5 + scores.q6;
+    const maxRaw = 4 + 4 + 4 + 4;
+    const score = Math.round((raw / maxRaw) * 100);
+
+    // Hide all steps, show result
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('result-card').classList.add('active');
+    setProgress(7);
+    document.getElementById('progress-label').textContent = 'Your Results';
+    document.getElementById('progress-pct').textContent = '100%';
+    document.getElementById('progress-fill').style.width = '100%';
+
+    // Animate score ring
+    setTimeout(() => {
+      const circumference = 314;
+      const offset = circumference - (score / 100) * circumference;
+      document.getElementById('score-arc').style.strokeDashoffset = offset;
+      let count = 0;
+      const interval = setInterval(() => {
+        count += 2;
+        document.getElementById('score-display').textContent = Math.min(count, score);
+        if (count >= score) clearInterval(interval);
+      }, 20);
+    }, 300);
+
+    // Band
+    let band = '';
+    if (score >= 70) {
+      band = `<div class="result-band high"><h3>🟢 Strong Foundation</h3><p>Your firm is already operating with good responsiveness. A TableAssist AI agent would sharpen your after-hours coverage and free your team from repetitive qualification calls — compounding what you're already doing well.</p></div>`;
+    } else if (score >= 40) {
+      band = `<div class="result-band mid"><h3>🟡 Clear Opportunity</h3><p>You're handling enquiries, but gaps in speed and out-of-hours coverage mean you're likely losing 20–30% of potential clients before they speak to a fee earner. An AI intake agent would close that gap immediately.</p></div>`;
+    } else {
+      band = `<div class="result-band low"><h3>🔴 High Risk of Revenue Leakage</h3><p>Your current process is costing you clients you never get the chance to meet. Prospects shopping multiple firms will choose whoever responds first — and right now, that's rarely you. This is the highest-impact fix available to your practice.</p></div>`;
+    }
+    document.getElementById('result-band-wrap').innerHTML = band;
+
+    // Breakdown
+    const cats = [
+      { name: 'Enquiry Volume',    pct: Math.round((scores.q3 / 4) * 100) },
+      { name: 'Response Speed',    pct: Math.round(((5 - scores.q4) / 4) * 100) },
+      { name: 'After-Hours Cover', pct: Math.round(((5 - scores.q5) / 4) * 100) },
+      { name: 'Process Maturity',  pct: Math.round((scores.q6 / 4) * 100) },
+    ];
+    const rows = cats.map(c => `
+      <div class="breakdown-row">
+        <span class="breakdown-name">${c.name}</span>
+        <div class="breakdown-track"><div class="breakdown-fill" style="width:${c.pct}%"></div></div>
+        <span class="breakdown-score">${c.pct}%</span>
+      </div>`).join('');
+    document.getElementById('breakdown-rows').innerHTML = rows;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Send data
+    sendLead(score);
+  }
+
+  async function sendLead(score) {
+    document.getElementById('send-status').textContent = 'Sending your report…';
+    const name  = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const firm  = document.getElementById('firm').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const pain  = document.getElementById('pain').value.trim();
+
+    const body = `New Law Firm Scorecard Submission
+
+Name: ${name}
+Firm: ${firm}
+Email: ${email}
+Phone: ${phone || 'Not provided'}
+AI Readiness Score: ${score}/100
+
+Scores:
+- Enquiry Volume: ${scores.q3}/4
+- Response Speed: ${scores.q4}/4  
+- After-Hours Cover: ${scores.q5}/4
+- Process Maturity: ${scores.q6}/4
+
+Pain Point (own words):
+${pain || 'Not provided'}
+
+Submitted: ${new Date().toLocaleString('en-GB')}`;
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/jamie@tableassist.co.uk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Law Firm Scorecard — ${firm} (Score: ${score}/100)`,
+          name, email, message: body,
+          _replyto: email
+        })
+      });
+      const data = await res.json();
+      document.getElementById('send-status').textContent =
+        data.success ? '✓ Your report has been sent to ' + email : '';
+    } catch {
+      document.getElementById('send-status').textContent = '';
+    }
+  }
+
+  // Init
+  setProgress(1);
+</script>
+
+</body>
+</html>
